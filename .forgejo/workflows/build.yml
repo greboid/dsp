@@ -21,6 +21,7 @@ jobs:
       - uses: actions/toolkit/go-setup@master
       - uses: actions/toolkit/go-test@master
   container:
+    needs: [test]
     enable-openid-connect: true
     uses: actions/toolkit/.forgejo/workflows/docker-multiarch.yml@master
     with:
